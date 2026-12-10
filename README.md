@@ -148,3 +148,35 @@ of **0.05**, and presents the outcome in a results table.
 
 **Main finding:** All six comparisons show statistically significant
 differences in the mean measurements at the 5% significance level.
+
+### Problem 4: Comparing the Species Using ANOVA
+
+This problem performs a **one-way ANOVA** separately for petal length and
+petal width, comparing all three species simultaneously. It includes:
+
+- Null and alternative hypotheses for each ANOVA.
+- F-statistics, p-values and decisions at a significance level of 0.05.
+- An explanation of what ANOVA can and cannot identify about individual species.
+- A discussion of Type I errors and why multiple pairwise tests increase the
+  risk of false positives.
+- A comparison of the conclusions from ANOVA and the t-tests in Problem 3.
+
+**Main finding:** Both ANOVAs indicate strong evidence that the species do
+not all have equal population means. ANOVA establishes an overall difference,
+while pairwise comparisons are needed to identify the species pairs involved.
+
+The notebook includes references to the Iris dataset and the documentation
+for the statistical and plotting methods used.
+
+## Help and Support
+
+For questions about running the notebooks or understanding the analysis, open
+an issue in this repository.
+
+## Maintainer
+
+**Hewa** maintains this assessment repository.
+
+I am a final-year student on the Higher Diploma in Science in Computing in
+Data Analytics. This assessment applies statistical techniques in Python
+to a real dataset, combining calculations, visualisations and interpretation.
