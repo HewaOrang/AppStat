@@ -1,94 +1,110 @@
-# Applied Statistics | Iris Data Analysis
+# Applied Statistics – Iris Dataset Analysis
 
-**Python · Statistical inference · Data visualisation · Reproducible analysis**
+This repository contains my submission for the Applied Statistics module, Winter 2026/27, as part of the Higher Diploma in Science in Computing in Data Analytics at Atlantic Technological University (ATU).
 
-An applied data analytics project investigating how petal measurements vary across three Iris species. The analysis combines exploratory statistics, correlation and hypothesis testing to demonstrate how raw observations can be transformed into evidence-based conclusions.
+The aim of this project is to investigate the Iris dataset using Python and apply statistical methods to understand the distribution of data, identify relationships between variables and assess differences between groups. The analysis is presented in a single Jupyter notebook, with explanations of the methods used, the results obtained and their limitations.
 
-Developed as part of the **Higher Diploma in Science in Computing in Data Analytics at Atlantic Technological University (ATU)**, Applied Statistics module, Winter 2026/27.
+As a civil engineer, I am interested in how statistical analysis and programming can be used alongside engineering judgement to support decision-making. This project provides an opportunity to develop these skills using a well-established dataset.
 
-**[View the complete analysis in Jupyter Notebook](problems.ipynb)** | [Assessment brief](https://github.com/ianmcloughlin/applied-statistics/blob/main/assessment.md)
+**[View the notebook](problems.ipynb)** 
 
-## Project objectives
+## Key Findings
 
-- Explore the distribution and variability of numerical measurements.
-- Investigate linear relationships within and across groups.
-- Select and apply appropriate statistical tests to compare population means.
-- Interpret statistical significance, assumptions and multiple-testing risks.
-- Present a documented analytical workflow that another analyst can reproduce.
+The main findings from the analysis are summarised below.
 
-## Key findings
-
-| Analysis | Result | Interpretation |
-|---|---|---|
-| Petal length distribution | Overall mean: 3.758 cm; sample SD: 1.765 cm | A single normal distribution poorly represents the pooled observations. Species-level analysis provides more meaningful insight. |
-| Pearson correlation | Overall r = 0.9629; within-species r = 0.3221–0.7867 | Aggregating groups can obscure differences in their individual relationships. |
-| Welch's t-tests | All six comparisons significant at α = 0.05 | Each species pair shows evidence of different population means for both petal measurements. |
-| One-way ANOVA | F = 1180.161 for length; F = 960.007 for width | Both tests provide strong evidence against equality of all three means, subject to model assumptions. |
-| Multiple-testing correction | All six t-tests remain significant at a Bonferroni threshold of 0.00833 | The pairwise conclusions remain significant under conservative family-wise error control. |
-
-A key insight is that analysing a dataset as a single population can conceal important group-level patterns. This is relevant to analytical work involving different customer segments, operational conditions, engineering materials or other heterogeneous populations.
-
-## Analytical methodology
-
-The notebook follows four stages, aligned with the assessment requirements.
-
-| Stage | Methods | Outputs |
-|---|---|---|
-| 1. Exploratory data analysis | Histograms, fitted normal probability densities, sample means and standard deviations | Overall and species-level distributions and descriptive statistics |
-| 2. Correlation analysis | Pearson's r and least-squares trend lines using `numpy.polyfit` | Scatter plots, correlation tables and interpretation of aggregation effects |
-| 3. Pairwise hypothesis testing | Six two-sided independent-samples Welch t-tests at α = 0.05 | Explicit hypotheses, t-statistics, p-values, decisions and group-mean comparisons |
-| 4. Multiple-group inference | Two classical one-way ANOVAs and Bonferroni correction of pairwise comparisons | F-statistics, p-values, interpretation of omnibus tests and discussion of Type I error |
-
-Before analysis, assertions validate the expected columns, 150 observations, 50 observations per species and absence of missing values in the required fields. Numerical results are retained separately from formatted presentation tables.
-
-### Statistical judgement and limitations
-
-Welch's t-test is used because it does not require equal population variances. Classical ANOVA is used for the overall comparison, with its equal-variance assumption acknowledged because the species have differing sample variances. ANOVA alone does not establish which pairs differ; the pairwise tests provide that additional evidence.
-
-The notebook also illustrates how three independent tests at a 5% significance level would produce a 14.26% probability of at least one Type I error under the global null. The actual pairwise tests share groups, so this figure is illustrative rather than an exact estimate for the Iris analysis.
-
-Correlation does not establish causation, and a fitted normal curve does not prove normality. The findings concern population mean differences, not the accuracy of a predictive classification model.
-
-## Skills demonstrated
-
-| Competency | Evidence in this project |
+| Analysis | Main finding |
 |---|---|
-| Python programming | NumPy numerical operations, pandas filtering and aggregation, loops and structured results tables |
-| Data quality | Assertion-based checks of schema, completeness and group sizes |
-| Statistical analysis | Distribution modelling, correlation, hypothesis testing and multiple-comparison control |
-| Data visualisation | Matplotlib histograms, scatter plots, fitted curves and labelled axes |
-| Analytical communication | Markdown explanations, numerical results, interpretation and limitations |
-| Reproducibility | Public dataset, dependency specification, documented execution steps and a sequential notebook workflow |
+| Petal length | The overall mean is 3.758 cm, with a sample standard deviation of 1.765 cm. A single normal distribution is not a suitable representation of the combined dataset. |
+| Correlation | The overall Pearson correlation is 0.9629. The correlation within each species is lower, ranging from 0.3221 to 0.7867. |
+| Independent-samples t-tests | All six comparisons show statistically significant differences in mean petal length or width at a significance level of 0.05. |
+| One-way ANOVA | Both tests provide strong evidence that the three species do not all have equal population means for either measurement. |
+| Multiple testing | All six pairwise comparisons remain statistically significant after applying the Bonferroni correction. |
+
+One of the main observations from this project is that analysing the complete dataset alone can conceal differences between individual groups. It is therefore important to understand the structure of the data before drawing conclusions.
 
 ## Dataset
 
-The Iris dataset contains 150 flower observations: 50 each of *Iris setosa*, *Iris versicolor* and *Iris virginica*. It records sepal length, sepal width, petal length and petal width in centimetres, together with species labels.
+The [Iris dataset](https://archive.ics.uci.edu/dataset/53/iris) contains 150 observations, with 50 flowers from each of three species: setosa, versicolor and virginica.
 
-The notebook focuses on `petal_length` and `petal_width`, and loads the dataset directly using `pandas.read_csv()` from the [Seaborn Iris CSV](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv). An internet connection is required to retrieve the dataset. Background information is available from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/53/iris).
+| Variable | Description |
+|---|---|
+| `sepal_length` | Sepal length (cm) |
+| `sepal_width` | Sepal width (cm) |
+| `petal_length` | Petal length (cm) |
+| `petal_width` | Petal width (cm) |
+| `species` | Iris species |
 
-## Running the project
+The analysis focuses on petal length and petal width. The dataset is loaded directly from the [Seaborn CSV file](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv) using pandas. Before carrying out the analysis, checks are performed to confirm the required columns, number of observations, number of flowers per species and absence of missing values in the required fields.
 
-### Prerequisites
+An internet connection is required to retrieve the dataset. No manual download is needed.
 
-- Python 3 and Git.
-- Internet access for package installation and dataset retrieval.
+## Approach and Statistical Analysis
 
-### Setup
+The notebook is divided into four problems, following the assessment brief. Each problem includes statistical theory, Python implementation, results and interpretation.
 
-1. On the GitHub repository page, select **Code → HTTPS** and copy the clone URL. Run the following, replacing the placeholders with the copied URL and cloned directory name:
+### Problem 1 – Exploring Petal Length
+
+Histograms, fitted normal distributions, means and sample standard deviations are used to investigate petal length across the complete dataset and within each species. The results show that a normal distribution is more representative of individual species than the combined dataset.
+
+### Problem 2 – Correlation Between Petal Length and Petal Width
+
+Pearson's correlation coefficient, scatter plots and linear regression lines are used to investigate the relationship between petal length and petal width. The overall correlation is considerably stronger than the individual species correlations, partly due to differences between species.
+
+### Problem 3 – Comparing Species Using t-Tests
+
+Six independent-samples Welch's t-tests are performed to compare petal length and petal width between species. Welch's test is selected as it does not assume equal population variances. All six comparisons show statistically significant differences at a significance level of 0.05.
+
+### Problem 4 – Comparing Species Using ANOVA
+
+One-way ANOVA is performed separately for petal length and petal width to compare the three species simultaneously. The analysis also investigates Type I errors, the limitations of multiple hypothesis testing and the application of the Bonferroni correction. Both ANOVA results support the conclusions obtained from the t-tests.
+
+## Statistical Assumptions and Limitations
+
+The results are interpreted taking account of the following points:
+
+- A fitted normal curve is a visual approximation and does not prove that the data is normally distributed.
+- Correlation measures linear association and does not establish causation.
+- The classical ANOVA assumes equal population variances, which may not hold for the Iris species. The balanced group sizes provide some robustness, but this limitation should still be considered.
+- The tests assume independent observations. The sampling design cannot be verified from the CSV alone.
+- The calculated 14.26% probability of at least one Type I error across three tests is an illustration assuming independent tests and true null hypotheses. The actual pairwise tests share species data and are not independent.
+- Statistical significance does not by itself establish practical importance or predictive accuracy.
+
+## Skills Developed and Practical Applications
+
+The project has helped me develop my understanding of statistical methods and their implementation in Python, in particular data validation, data manipulation, visualisation, hypothesis testing and interpretation of results. It has also provided experience in documenting an analysis and organising it so that it can be reproduced by another user.
+
+The methods used in this project have potential applications in my professional field of civil and geotechnical engineering, as outlined below.
+
+| Statistical method | Potential engineering application |
+|---|---|
+| Descriptive statistics and distributions | Assessing the variability of soil and material properties from site investigations. |
+| Correlation | Investigating relationships between measured geotechnical parameters. |
+| Independent-samples t-tests | Comparing material properties from two potential borrow pits or geological units. |
+| ANOVA | Comparing ground or material properties across several development areas. |
+| Data validation | Identifying incomplete or inconsistent engineering datasets. |
+
+These are examples of how the methods could be applied, rather than additional engineering analyses undertaken as part of this project.
+
+## Running the Notebook
+
+Python 3, Git and an internet connection are required for the setup and dataset retrieval.
+
+1. Copy the HTTPS clone URL from the **Code** button on the GitHub repository page and run the following command using that URL:
 
    ```bash
    git clone <repository-url>
-   cd <repository-directory>
+   cd AppStat
    ```
 
-2. Create an isolated Python environment:
+   If Git creates a directory with a different name, use that directory instead.
+
+2. Create a virtual environment:
 
    ```bash
    python -m venv .venv
    ```
 
-3. Activate the environment:
+3. Activate the environment.
 
    Windows PowerShell:
 
@@ -102,30 +118,35 @@ The notebook focuses on `petal_length` and `petal_width`, and loads the dataset 
    source .venv/bin/activate
    ```
 
-4. Install dependencies and launch the notebook:
+4. Install the required packages:
 
    ```bash
    python -m pip install -r requirements.txt
+   ```
+
+5. Open the notebook:
+
+   ```bash
    jupyter notebook problems.ipynb
    ```
 
-5. Select **Restart Kernel and Run All Cells** to reproduce the analysis in order. The assessment requires execution on a standard machine within three minutes.
+6. Select **Restart Kernel and Run All Cells** to reproduce the analysis from beginning to end. The assessment requires the notebook to run without errors on a standard machine in three minutes or less.
 
-### Technology stack
+## Python Libraries and Tools
 
-| Tool | Purpose |
+| Library / tool | Purpose |
 |---|---|
-| [NumPy](https://numpy.org/) | Numerical calculations and regression line fitting |
-| [pandas](https://pandas.pydata.org/) | Data loading, validation and summary tables |
-| [SciPy](https://scipy.org/) | Probability densities, correlation and statistical tests |
-| [Matplotlib](https://matplotlib.org/) | Statistical plots |
-| [Jupyter Notebook](https://jupyter.org/) | Interactive execution and presentation |
-| Git / GitHub | Version control and project publication |
+| [NumPy](https://numpy.org/) | Numerical calculations and fitting regression lines. |
+| [pandas](https://pandas.pydata.org/) | Loading, validating, filtering and summarising data. |
+| [SciPy](https://scipy.org/) | Normal distributions, correlation, t-tests and ANOVA. |
+| [Matplotlib](https://matplotlib.org/) | Histograms, scatter plots and fitted curves. |
+| [Jupyter Notebook](https://jupyter.org/) | Combining Python code, explanations and results. |
+| Git and GitHub | Version control and documentation of project development. |
 
-## Repository structure
+## Repository Structure
 
 ```text
-.
+AppStat/
 ├── .gitignore
 ├── AGENTS.md
 ├── problems.ipynb
@@ -133,27 +154,36 @@ The notebook focuses on `petal_length` and `petal_width`, and loads the dataset 
 └── requirements.txt
 ```
 
-`problems.ipynb` contains the complete analysis. `requirements.txt` specifies dependencies, `.gitignore` defines version-control exclusions, and `AGENTS.md` provides assessment-specific coding-agent guidance. Plots are generated in the notebook and data is retrieved online. Local virtual environments and editor configuration are not needed to reproduce the analysis.
-
-## Research and references
-
-The analysis draws on statistical textbooks and official technical documentation. References are also provided alongside the relevant explanations and code in the notebook.
-
-| Source | Application |
+| File | Description |
 |---|---|
-| [OpenStax – Introductory Statistics](https://openstax.org/details/books/introductory-statistics-2e) | Theoretical foundations for distributions, correlation and inference |
-| [SciPy – Probability distributions](https://docs.scipy.org/doc/scipy/tutorial/stats/probability_distributions.html) | Fitting normal probability density curves |
-| [SciPy – Pearson correlation](https://docs.scipy.org/doc/scipy/tutorial/stats/hypothesis_pearsonr.html) | Measuring and interpreting linear association |
-| [SciPy – Independent-samples t-test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html) | Welch's test and variance assumptions |
-| [OpenStax – One-way ANOVA](https://openstax.org/books/introductory-statistics-2e/pages/13-1-one-way-anova) | Comparing group means and understanding ANOVA assumptions |
-| [SciPy – One-way ANOVA](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.f_oneway.html) | Implementing the omnibus F-test |
-| [Statistics By Jim – Post-hoc tests](https://statisticsbyjim.com/anova/post-hoc-tests-anova/) | Multiple comparisons and interpretation of ANOVA |
-| [NumPy – Polynomial routines](https://numpy.org/doc/stable/reference/routines.polynomials.html) | Fitting straight-line trends to paired measurements |
+| `problems.ipynb` | Main notebook containing the four statistical problems. |
+| `README.md` | Project overview, findings and setup instructions. |
+| `requirements.txt` | Python package requirements. |
+| `AGENTS.md` | Coding-agent guidance required by the assessment brief. |
+| `.gitignore` | Rules for excluding unnecessary local files from version control. |
 
-## About the author
+The dataset is retrieved online and all plots are generated within the notebook. Local virtual environments and VS Code settings are not required to reproduce the analysis.
 
-**Hewa Orang** — Senior Civil Engineer and Higher Diploma student in Data Analytics at ATU.
+## Research and References
 
-My professional background is in civil and geotechnical engineering, including renewable energy infrastructure. I am developing my data analytics and statistical programming skills to complement engineering judgement and support evidence-based decision-making. This project demonstrates a foundation in analytical methods transferable to engineering, infrastructure and other data-driven environments.
+The analysis is supported by statistical textbooks and official Python documentation. The main sources used and their relevance to the project are outlined below. Further references are included in the relevant sections of the notebook.
 
-For technical questions about this project, use the repository's Issues section.
+| Reference | Relevance to the project |
+|---|---|
+| [UCI Machine Learning Repository – Iris](https://archive.ics.uci.edu/dataset/53/iris) | Dataset background and description. |
+| [OpenStax – Introductory Statistics](https://openstax.org/details/books/introductory-statistics-2e) | Statistical theory and interpretation of results. |
+| [SciPy – Probability distributions](https://docs.scipy.org/doc/scipy/tutorial/stats/probability_distributions.html) | Normal probability density curves in Problem 1. |
+| [SciPy – Pearson correlation](https://docs.scipy.org/doc/scipy/tutorial/stats/hypothesis_pearsonr.html) | Calculation and interpretation of correlation in Problem 2. |
+| [NumPy – Polynomial routines](https://numpy.org/doc/stable/reference/routines.polynomials.html) | Fitting regression lines in Problem 2. |
+| [SciPy – Independent-samples t-test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html) | Welch's t-test and its assumptions in Problem 3. |
+| [OpenStax – One-way ANOVA](https://openstax.org/books/introductory-statistics-2e/pages/13-1-one-way-anova) | ANOVA theory and interpretation in Problem 4. |
+| [SciPy – One-way ANOVA](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.f_oneway.html) | Implementation of the F-test in Problem 4. |
+| [Statistics By Jim – Post-hoc tests](https://statisticsbyjim.com/anova/post-hoc-tests-anova/) | Multiple comparisons and interpretation of ANOVA results. |
+
+## About Me
+
+**Hewa Orang** – Senior Civil Engineer and Higher Diploma student in Data Analytics at ATU.
+
+My professional background is in civil and geotechnical engineering, with experience in infrastructure and renewable energy projects. I am undertaking the Higher Diploma in Data Analytics to build on my engineering experience and develop my skills in programming, statistical analysis and the use of data to support engineering decisions.
+
+For questions relating to this project, please use the Issues section of this repository.
